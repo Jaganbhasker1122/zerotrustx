@@ -1,0 +1,2025 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniPortal - Enterprise College ERP System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --bg-dark: #ffffff;
+            --bg-card: #ffffff;
+            --border: #e5e7eb;
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: #f9fafb;
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        /* ==================== LOGIN SCREEN ==================== */
+        /* ==================== LOGIN SCREEN ==================== */
+
+.auth-container {
+    display: flex;
+    justify-content: center;
+    padding: 50px 0;
+}
+
+.auth-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 32px 28px;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* ================= HEADER ================= */
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.auth-header .logo {
+    font-size: 32px;
+    margin-bottom: 6px;
+}
+
+.auth-header h1 {
+    font-size: 20px;
+    color: var(--primary);
+    margin-bottom: 4px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+.auth-header p {
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 400;
+}
+
+/* ================= FORM ================= */
+
+.form-group {
+    margin-bottom: 14px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.3px;
+    text-transform: none;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 9px 12px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-primary);
+    font-size: 13px;
+    transition: 0.2s ease;
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+}
+
+.form-group input::placeholder {
+    color: rgba(0, 0, 0, 0.35);
+}
+
+/* ================= BUTTON ================= */
+
+.btn-primary {
+    width: 100%;
+    padding: 10px;
+    background: var(--primary);
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s ease;
+    letter-spacing: 0.5px;
+    text-transform: none;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--primary-dark);
+}
+
+.btn-primary:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.btn-primary:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+        /* ==================== MAIN LAYOUT ==================== */
+        .portal-wrapper {
+            display: none;
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .portal-wrapper.active {
+            display: flex;
+        }
+
+        .topbar {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .topbar-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 0.5px;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .user-badge {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 16px;
+            background: rgba(37, 99, 235, 0.08);
+            border: 1px solid rgba(37, 99, 235, 0.2);
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .user-badge .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .risk-meter {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 16px;
+            background: rgba(16, 185, 129, 0.08);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .risk-meter.medium {
+            background: rgba(245, 158, 11, 0.08);
+            border-color: rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+        }
+
+        .risk-meter.high {
+            background: rgba(239, 68, 68, 0.08);
+            border-color: rgba(239, 68, 68, 0.2);
+            color: var(--danger);
+        }
+
+        .risk-meter.low {
+            color: var(--success);
+        }
+
+        .status-indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--success);
+            animation: pulse 2s infinite;
+        }
+
+        .risk-meter.medium .status-indicator {
+            background: var(--warning);
+        }
+
+        .risk-meter.high .status-indicator {
+            background: var(--danger);
+            animation: pulse-danger 1s infinite;
+        }
+
+        .zone-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            background: rgba(96, 165, 250, 0.08);
+            border: 1px solid rgba(96, 165, 250, 0.2);
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #2563eb;
+        }
+
+        .btn-logout {
+            padding: 8px 20px;
+            background: #ffffff;
+            border: 1px solid var(--danger);
+            color: var(--danger);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-logout:hover {
+            background: rgba(239, 68, 68, 0.05);
+            transform: translateY(-1px);
+        }
+
+        /* ==================== DASHBOARD MAIN ==================== */
+        .dashboard-main {
+            flex: 1;
+            overflow-y: auto;
+            padding: 40px;
+        }
+
+        .dashboard-section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .dashboard-section.active {
+            display: block;
+        }
+
+        .section-header {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* ==================== CARDS GRID ==================== */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--primary);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 12px 36px rgba(37, 99, 235, 0.1);
+            transform: translateY(-4px);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .card-icon {
+            font-size: 32px;
+        }
+
+        .card-status {
+            display: inline-block;
+            padding: 4px 10px;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card-status.pending {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+
+        .card-status.restricted {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .card-description {
+            color: var(--text-secondary);
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            flex: 1;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-secondary {
+            padding: 8px 16px;
+            background: rgba(37, 99, 235, 0.08);
+            border: 1px solid rgba(37, 99, 235, 0.2);
+            color: var(--primary);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 12px;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(37, 99, 235, 0.12);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            padding: 8px 16px;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            color: var(--danger);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 12px;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-danger:hover {
+            background: rgba(239, 68, 68, 0.15);
+            border-color: var(--danger);
+        }
+
+        /* ==================== INFO SECTIONS ==================== */
+        .info-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 25px;
+        }
+
+        .info-section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .info-item {
+            padding: 16px;
+            background: #f9fafb;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        .info-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .info-value {
+            font-size: 14px;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-family: 'Courier New', monospace;
+            word-break: break-all;
+        }
+
+        .info-value.primary {
+            color: var(--primary);
+        }
+
+        .info-value.success {
+            color: var(--success);
+        }
+
+        .info-value.warning {
+            color: var(--warning);
+        }
+
+        /* ==================== ALERTS & MESSAGES ==================== */
+        .alert {
+            padding: 16px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            animation: slideDown 0.3s ease;
+        }
+
+        .alert-icon {
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .alert-content {
+            flex: 1;
+        }
+
+        .alert-title {
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .alert-message {
+            font-size: 13px;
+            color: inherit;
+            line-height: 1.5;
+            word-break: break-word;
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            color: var(--success);
+        }
+
+        .alert-error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            color: var(--danger);
+        }
+
+        .alert-warning {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+        }
+
+        .alert-info {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            color: #3b82f6;
+        }
+
+        .alert.hidden {
+            display: none;
+        }
+
+        /* ==================== MODALS ==================== */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-backdrop.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 32px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s ease;
+        }
+
+        .modal-header {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 24px;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--primary);
+        }
+
+        .modal-body {
+            margin-bottom: 30px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+
+        /* ==================== SPINNERS & ANIMATIONS ==================== */
+        .spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(37, 99, 235, 0.2);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        @keyframes pulse-danger {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ==================== SCROLLBAR ==================== */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(37, 99, 235, 0.3);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(37, 99, 235, 0.5);
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 1024px) {
+            .cards-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+
+            .topbar {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+
+            .topbar-right {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .auth-card {
+                padding: 40px 30px;
+            }
+
+            .dashboard-main {
+                padding: 20px;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                padding: 16px 20px;
+            }
+
+            .topbar-title {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ==================== LOGIN SCREEN ==================== -->
+    <div class="auth-container" id="authContainer">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="logo">🎓</div>
+                <h1>UniPortal</h1>
+                <p>Enterprise College ERP System with Zero-Trust Security</p>
+            </div>
+
+            <div id="authError" class="alert alert-error hidden"></div>
+            <div id="authSuccess" class="alert alert-success hidden"></div>
+
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="student1, faculty1, admin1, finance1" required
+                        autocomplete="username">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="password123" required
+                        autocomplete="current-password">
+                </div>
+
+                <div class="form-group">
+                    <label for="role">Role</label>
+                    <select id="role" required>
+                        <option value="">Select your role...</option>
+                        <option value="student">Student</option>
+                        <option value="faculty">Faculty Member</option>
+                        <option value="admin">Administrator</option>
+                        <option value="finance">Finance Officer</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-primary" id="loginBtn">
+                    Sign In
+                </button>
+            </form>
+
+            <div
+                style="margin-top: 30px; padding-top: 30px; border-top: 1px solid var(--border); text-align: center; color: var(--text-secondary); font-size: 12px;">
+                <p><strong>Demo Credentials:</strong></p>
+                <p>All users: password123</p>
+                <p style="margin-top: 8px; font-size: 11px;">This system demonstrates Zero-Trust Architecture with
+                    real-time risk assessment.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== STUDENT DASHBOARD ==================== -->
+    <div class="portal-wrapper" id="studentPortal">
+        <div class="topbar">
+            <div class="topbar-left">
+                <div class="topbar-title">📚 Student Portal</div>
+            </div>
+            <div class="topbar-right">
+                <div class="zone-badge">
+                    <span>🔒</span>
+                    <span id="studentZone">STUDENT_ZONE</span>
+                </div>
+                <div class="risk-meter low" id="studentRiskMeter">
+                    <span class="status-indicator"></span>
+                    <span id="studentRiskLabel">Low Risk</span>
+                </div>
+                <div class="user-badge">
+                    <div class="user-avatar" id="studentAvatar">S</div>
+                    <span id="studentUsername">Loading...</span>
+                </div>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <div class="dashboard-main">
+            <div id="studentAlertsContainer"></div>
+
+            <div class="section-header">
+                <h2 class="section-title">Welcome to Your Academic Portal</h2>
+                <p class="section-subtitle">Manage your courses, grades, and academic profile in one secure location</p>
+            </div>
+
+            <!-- COURSE MANAGEMENT -->
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-icon">📖</div>
+                            <h3 class="card-title">Course Registration</h3>
+                        </div>
+                        <span class="card-status">Active</span>
+                    </div>
+                    <p class="card-description">Enroll in new courses for the upcoming semester. Browse available
+                        courses and manage your course load.</p>
+                    <div class="card-actions">
+                        <button class="btn-secondary" onclick="studentAction('courses')">View Courses</button>
+                        <button class="btn-secondary" onclick="studentAction('register')">Register</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-icon">📊</div>
+                            <h3 class="card-title">View Grades</h3>
+                        </div>
+                        <span class="card-status">Updated</span>
+                    </div>
+                    <p class="card-description">Check your current grades and GPA. View detailed breakdowns by course
+                        and assignment.</p>
+                    <div class="card-actions">
+                        <button class="btn-secondary" onclick="studentAction('grades')">View Grades</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-icon">📜</div>
+                            <h3 class="card-title">Transcripts</h3>
+                        </div>
+                        <span class="card-status">Available</span>
+                    </div>
+                    <p class="card-description">Download your official academic transcript. Generate unofficial copies
+                        for your records.</p>
+                    <div class="card-actions">
+                        <button class="btn-secondary" onclick="studentAction('transcript')">Download Transcript</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-icon">📚</div>
+                            <h3 class="card-title">Library Portal</h3>
+                        </div>
+                        <span class="card-status">Active</span>
+                    </div>
+                    <p class="card-description">Access the university library system. Search books, renew items, and
+                        manage reservations.</p>
+                    <div class="card-actions">
+                        <button class="btn-secondary" onclick="studentAction('library')">Open Library Portal</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-icon">💳</div>
+                            <h3 class="card-title">Pay Tuition Fees</h3>
+                        </div>
+                        <span class="card-status pending">Outstanding</span>
+                    </div>
+                    <p class="card-description">View balance and pay tuition fees. Make secure online payments for your
+                        student account. [Triggers Finance Zone]</p>
+                    <div class="card-actions">
+                        <button class="btn-danger" onclick="studentAction('payFees')">Pay Now</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-icon">🔐</div>
+                            <h3 class="card-title">Account Security</h3>
+                        </div>
+                        <span class="card-status">Verified</span>
+                    </div>
+                    <p class="card-description">Your account is protected with Zero-Trust security. View device
+                        fingerprint and activity.</p>
+                    <div class="card-actions">
+                        <button class="btn-secondary" onclick="openSecurityModal()">View Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DEVICE & SECURITY INFO -->
+            <div class="info-section">
+                <div class="info-section-title">
+                    <span>🛡️</span>
+                    Device & Security Information
+                </div>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">Device ID</div>
+                        <div class="info-value primary" id="studentDeviceId">Loading...</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Browser</div>
+                        <div class="info-value" id="studentBrowser">Loading...</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Screen Resolution</div>
+                        <div class="info-value" id="studentScreen">Loading...</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Timezone</div>
+                        <div class="info-value" id="studentTimezone">Loading...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECURITY TESTING -->
+            <div class="info-section">
+                <div class="info-section-title">
+                    <span>⚠️</span>
+                    Zero-Trust Security Testing
+                </div>
+                <p class="card-description" style="margin-bottom: 20px;">Test the Zero-Trust framework by attempting
+                    restricted actions. Watch how the system detects and blocks unauthorized access attempts.</p>
+                <div class="cards-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                    <div class="card" style="padding: 16px;">
+                        <div class="card-title" style="font-size: 14px; margin-bottom: 10px;">SQL Injection Test</div>
+                        <button class="btn-danger" onclick="testAttack('sql-injection')"
+                            style="width: 100%; padding: 10px;">
+                            Simulate Attack
+                        </button>
+                    </div>
+                    <div class="card" style="padding: 16px;">
+                        <div class="card-title" style="font-size: 14px; margin-bottom: 10px;">XSS Attack Test</div>
+                        <button class="btn-danger" onclick="testAttack('xss-attack')"
+                            style="width: 100%; padding: 10px;">
+                            Simulate Attack
+                        </button>
+                    </div>
+                    <div class="card" style="padding: 16px;">
+                        <div class="card-title" style="font-size: 14px; margin-bottom: 10px;">Suspicious IP Test</div>
+                        <button class="btn-danger" onclick="testAttack('suspicious-ip-login')"
+                            style="width: 100%; padding: 10px;">
+                            Simulate Login
+                        </button>
+                    </div>
+                    <div class="card" style="padding: 16px;">
+                        <div class="card-title" style="font-size: 14px; margin-bottom: 10px;">Device Change Test</div>
+                        <button class="btn-danger" onclick="testAttack('device-fingerprint-change')"
+                            style="width: 100%; padding: 10px;">
+                            Simulate Change
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FACULTY DASHBOARD ==================== -->
+    <div class="portal-wrapper" id="facultyPortal">
+        <div class="topbar">
+            <div class="topbar-left">
+                <div class="topbar-title">👨‍🏫 Faculty Portal</div>
+            </div>
+            <div class="topbar-right">
+                <div class="zone-badge" style="color: #ef4444;">
+                    <span>⚠️</span>
+                    <span id="facultyZone">FACULTY_ZONE</span>
+                </div>
+                <div class="risk-meter" id="facultyRiskMeter">
+                    <span class="status-indicator"></span>
+                    <span id="facultyRiskLabel">Low Risk</span>
+                </div>
+                <div class="user-badge">
+                    <div class="user-avatar" id="facultyAvatar">F</div>
+                    <span id="facultyUsername">Loading...</span>
+                </div>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <div class="dashboard-main">
+            <div id="facultyAlertsContainer"></div>
+
+            <div class="section-header">
+                <h2 class="section-title">Faculty Teaching Dashboard</h2>
+                <p class="section-subtitle">Manage courses, grades, and student data with elevated security privileges
+                </p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-icon">🎓</div>
+                            <h3 class="card-title">My Courses</h3>
+                        </div>
+                        <span class="card-status">5 Active</span>
+                    </div>
+                    <p class="card-description">View all courses you are teaching this semester. Manage enrolled
+                        students and course settings.</p>
+                    <div class="card-actions">
+                        <button class="btn-secondary" onclick="facultyAction('courses')">Manage Courses</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-icon">📝</div>
+                            <h3 class="card-title">Grade Management</h3>
+                        </div>
+                        <span class="card-status pending">45 Pending</span>
+                    </div>
+                    <p class="card-description">[HIGH SENSITIVITY] Upload grades, modify existing grades, and submit
+                        final evaluations. Requires elevated access.</p>
+                    <div class="card-actions">
+                        <button class="btn-danger" onclick="facultyAction('gradeUpload')">Upload Grades</button>
+                        <button class="btn-danger" onclick="facultyAction('gradeModify')">Modify Grades</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-icon">📊</div>
+                            <h3 class="card-title">Student Analytics</h3>
+                        </div>
+                        <span class="card-status">Active</span>
+                    </div>
+                    <p class="card-description">View detailed student performance metrics, attendance data, and learning
+                        analytics dashboards.</p>
+                    <div class="card-actions">
+                        <button class="btn-secondary" onclick="facultyAction('analytics')">View Analytics</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-icon">📥</div>
+                            <h3 class="card-title">Download Reports</h3>
+                        </div>
+                        <span class="card-status">Ready</span>
+                    </div>
+                    <p class="card-description">Generate and download academic reports, rosters, and grade sheets in
+                        multiple formats.</p>
+                    <div class="card-actions">
+                        <button class="btn-secondary" onclick="facultyAction('reports')">Download</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-icon">🔬</div>
+                            <h3 class="card-title">Research Portal</h3>
+                        </div>
+                        <span class="card-status restricted">Restricted</span>
+                    </div>
+                    <p class="card-description">[RESTRICTED ACCESS] Access research portal for faculty publications and
+                        grant management.</p>
+                    <div class="card-actions">
+                        <button class="btn-danger" onclick="facultyAction('research')">Access Portal</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-icon">🔐</div>
+                            <h3 class="card-title">Access Security</h3>
+                        </div>
+                        <span class="card-status">Monitored</span>
+                    </div>
+                    <p class="card-description">Your elevated access is monitored. All grade modifications are logged
+                        for audit compliance.</p>
+                    <div class="card-actions">
+                        <button class="btn-secondary" onclick="openSecurityModal()">View Audit Log</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="info-section-title">
+                    <span>🛡️</span>
+                    Elevated Access Information
+                </div>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">Access Level</div>
+                        <div class="info-value" style="color: var(--warning);">ELEVATED (Faculty)</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Grade Modification</div>
+                        <div class="info-value success">Allowed (Audited)</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Student Data Access</div>
+                        <div class="info-value success">Allowed</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Monitoring Status</div>
+                        <div class="info-value primary">Active Monitoring</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="info-section-title">
+                    <span>⚠️</span>
+                    Security Testing
+                </div>
+                <p class="card-description" style="margin-bottom: 20px;">Test elevated privilege access controls:</p>
+                <div class="cards-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                    <div class="card" style="padding: 16px;">
+                        <div class="card-title" style="font-size: 14px; margin-bottom: 10px;">Brute Force Test</div>
+                        <button class="btn-danger" onclick="testAttack('brute-force')"
+                            style="width: 100%; padding: 10px;">
+                            Simulate Attack
+                        </button>
+                    </div>
+                    <div class="card" style="padding: 16px;">
+                        <div class="card-title" style="font-size: 14px; margin-bottom: 10px;">Token Replay Test</div>
+                        <button class="btn-danger" onclick="testAttack('token-replay')"
+                            style="width: 100%; padding: 10px;">
+                            Simulate Replay
+                        </button>
+                    </div>
+                    <div class="card" style="padding: 16px;">
+                        <div class="card-title" style="font-size: 14px; margin-bottom: 10px;">Unauthorized Zone Test
+                        </div>
+                        <button class="btn-danger" onclick="testAttack('unauthorized-zone-access')"
+                            style="width: 100%; padding: 10px;">
+                            Cross-Zone Access
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ADMIN DASHBOARD ==================== -->
+    <div class="portal-wrapper" id="adminPortal">
+        <div class="topbar">
+            <div class="topbar-left">
+                <div class="topbar-title">⚙️ Administration Panel</div>
+            </div>
+            <div class="topbar-right">
+                <div class="zone-badge" style="color: var(--warning);">
+                    <span>🔑</span>
+                    <span id="adminZone">ALL_ZONES</span>
+                </div>
+                <div class="risk-meter" id="adminRiskMeter">
+                    <span class="status-indicator"></span>
+                    <span id="adminRiskLabel">Low Risk</span>
+                </div>
+                <div class="user-badge">
+                    <div class="user-avatar" id="adminAvatar">A</div>
+                    <span id="adminUsername">Loading...</span>
+                </div>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <div class="dashboard-main">
+            <div id="adminAlertsContainer"></div>
+
+            <div class="section-header">
+                <h2 class="section-title">System Administration</h2>
+                <p class="section-subtitle">Full system access with comprehensive audit logging and monitoring</p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-icon">👥</div>
+                            <h3 class="card-title">User Management</h3>
+                        </div>
+                        <span class="card-status">1,250 Users</span>
+                    </div>
+                    <p class="card-description">Create, modify, and manage user accounts. Assign roles and permissions
+                        across the system.</p>
+                    <div class="card-actions">
+                        <button class="btn-secondary" onclick="adminAction('users')">Manage Users</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-icon">🔐</div>
+                            <h3 class="card-title">Zone Configuration</h3>
+                        </div>
+                        <span class="card-status">5 Active</span>
+                    </div>
+                    <p class="card-description">Configure micro-segmentation zones and access boundaries. Define
+                        zone-to-role mappings.</p>
+                    <div class="card-actions">
+                        <button class="btn-secondary" onclick="adminAction('zones')">Configure Zones</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-icon">⚠️</div>
+                            <h3 class="card-title">Risk Settings</h3>
+                        </div>
+                        <span class="card-status">Active</span>
+                    </div>
+                    <p class="card-description">Adjust risk scoring thresholds and sensitivity multipliers for different
+                        roles.</p>
+                    <div class="card-actions">
+                        <button class="btn-secondary" onclick="adminAction('risk')">Configure Risk Engine</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-icon">💚</div>
+                            <h3 class="card-title">System Health</h3>
+                        </div>
+                        <span class="card-status">Healthy</span>
+                    </div>
+                    <p class="card-description">Monitor system status, performance metrics, and component health in
+                        real-time.</p>
+                    <div class="card-actions">
+                        <button class="btn-secondary" onclick="adminAction('health')">View Status</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-icon">🔍</div>
+                            <h3 class="card-title">Audit Logs</h3>
+                        </div>
+                        <span class="card-status">50K+ Events</span>
+                    </div>
+                    <p class="card-description">View comprehensive audit trail of all system activities and security
+                        events.</p>
+                    <div class="card-actions">
+                        <button class="btn-secondary" onclick="adminAction('logs')">View Logs</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-icon">⚡</div>
+                            <h3 class="card-title">Insider Threat Test</h3>
+                        </div>
+                        <span class="card-status restricted">High Risk</span>
+                    </div>
+                    <p class="card-description">Simulate insider threat action. Test detection and response
+                        capabilities.</p>
+                    <div class="card-actions">
+                        <button class="btn-danger" onclick="adminAction('insiderThreat')">Simulate Threat</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="info-section-title">
+                    <span>📊</span>
+                    System Status Dashboard
+                </div>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">System Status</div>
+                        <div class="info-value success">OPERATIONAL</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Policy Engine</div>
+                        <div class="info-value success">Running</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Risk Engine</div>
+                        <div class="info-value success">Active</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">WebSocket Connection</div>
+                        <div class="info-value success">Connected</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="info-section-title">
+                    <span>⚠️</span>
+                    Advanced Security Testing
+                </div>
+                <p class="card-description" style="margin-bottom: 20px;">Test all Zero-Trust security mechanisms:</p>
+                <div class="cards-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                    <div class="card" style="padding: 16px;">
+                        <div class="card-title" style="font-size: 14px; margin-bottom: 10px;">SQL Injection</div>
+                        <button class="btn-danger" onclick="testAttack('sql-injection')"
+                            style="width: 100%; padding: 10px;">
+                            Test
+                        </button>
+                    </div>
+                    <div class="card" style="padding: 16px;">
+                        <div class="card-title" style="font-size: 14px; margin-bottom: 10px;">XSS Attack</div>
+                        <button class="btn-danger" onclick="testAttack('xss-attack')"
+                            style="width: 100%; padding: 10px;">
+                            Test
+                        </button>
+                    </div>
+                    <div class="card" style="padding: 16px;">
+                        <div class="card-title" style="font-size: 14px; margin-bottom: 10px;">Brute Force</div>
+                        <button class="btn-danger" onclick="testAttack('brute-force')"
+                            style="width: 100%; padding: 10px;">
+                            Test
+                        </button>
+                    </div>
+                    <div class="card" style="padding: 16px;">
+                        <div class="card-title" style="font-size: 14px; margin-bottom: 10px;">Token Replay</div>
+                        <button class="btn-danger" onclick="testAttack('token-replay')"
+                            style="width: 100%; padding: 10px;">
+                            Test
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FINANCE DASHBOARD ==================== -->
+    <div class="portal-wrapper" id="financePortal">
+        <div class="topbar">
+            <div class="topbar-left">
+                <div class="topbar-title">💰 Finance Portal</div>
+            </div>
+            <div class="topbar-right">
+                <div class="zone-badge" style="color: var(--danger);">
+                    <span>🔒</span>
+                    <span id="financeZone">FINANCE_ZONE</span>
+                </div>
+                <div class="risk-meter" id="financeRiskMeter">
+                    <span class="status-indicator"></span>
+                    <span id="financeRiskLabel">Low Risk</span>
+                </div>
+                <div class="user-badge">
+                    <div class="user-avatar" id="financeAvatar">F</div>
+                    <span id="financeUsername">Loading...</span>
+                </div>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <div class="dashboard-main">
+            <div id="financeAlertsContainer"></div>
+
+            <div class="section-header">
+                <h2 class="section-title">Finance & Accounting Portal</h2>
+                <p class="section-subtitle">Restricted access to sensitive financial data and transactions</p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-icon">✅</div>
+                            <h3 class="card-title">Payment Approval</h3>
+                        </div>
+                        <span class="card-status pending">12 Pending</span>
+                    </div>
+                    <p class="card-description">[CRITICAL] Approve or reject student and vendor payment requests. All
+                        transactions logged.</p>
+                    <div class="card-actions">
+                        <button class="btn-danger" onclick="financeAction('approve')">Review Payments</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-icon">💼</div>
+                            <h3 class="card-title">Salary Records</h3>
+                        </div>
+                        <span class="card-status restricted">Restricted</span>
+                    </div>
+                    <p class="card-description">[HIGHLY RESTRICTED] Access to employee salary records, payroll
+                        processing, and tax documents.</p>
+                    <div class="card-actions">
+                        <button class="btn-danger" onclick="financeAction('salary')">View Records</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-icon">📋</div>
+                            <h3 class="card-title">Transaction Logs</h3>
+                        </div>
+                        <span class="card-status">View Only</span>
+                    </div>
+                    <p class="card-description">View complete transaction history with timestamps, amounts, and
+                        authorizing officer details.</p>
+                    <div class="card-actions">
+                        <button class="btn-secondary" onclick="financeAction('transactions')">View Logs</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-icon">📊</div>
+                            <h3 class="card-title">Financial Reports</h3>
+                        </div>
+                        <span class="card-status">Ready</span>
+                    </div>
+                    <p class="card-description">Generate financial reports, account balances, and reconciliation
+                        statements.</p>
+                    <div class="card-actions">
+                        <button class="btn-secondary" onclick="financeAction('reports')">Generate Report</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-icon">🏦</div>
+                            <h3 class="card-title">Bank Reconciliation</h3>
+                        </div>
+                        <span class="card-status">Monthly</span>
+                    </div>
+                    <p class="card-description">Bank account reconciliation and cash flow management. Requires elevated
+                        privileges.</p>
+                    <div class="card-actions">
+                        <button class="btn-secondary" onclick="financeAction('reconcile')">Reconcile</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-icon">🔐</div>
+                            <h3 class="card-title">Access Control</h3>
+                        </div>
+                        <span class="card-status">Maximum</span>
+                    </div>
+                    <p class="card-description">Your access is restricted to Finance Zone. All actions are audited and
+                        monitored.</p>
+                    <div class="card-actions">
+                        <button class="btn-secondary" onclick="openSecurityModal()">View Audit</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="info-section-title">
+                    <span>🛡️</span>
+                    Critical Access Information
+                </div>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">Zone Restriction</div>
+                        <div class="info-value" style="color: var(--danger);">FINANCE_ZONE ONLY</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Transaction Limit</div>
+                        <div class="info-value primary">$100,000 per day</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Approval Required</div>
+                        <div class="info-value" style="color: var(--warning);">For amounts > $50K</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Audit Status</div>
+                        <div class="info-value success">All Actions Logged</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="info-section-title">
+                    <span>⚠️</span>
+                    Security Testing
+                </div>
+                <p class="card-description" style="margin-bottom: 20px;">Test restricted zone access controls:</p>
+                <div class="cards-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                    <div class="card" style="padding: 16px;">
+                        <div class="card-title" style="font-size: 14px; margin-bottom: 10px;">Unauthorized Zone Access
+                        </div>
+                        <button class="btn-danger" onclick="testAttack('unauthorized-zone-access')"
+                            style="width: 100%; padding: 10px;">
+                            Test
+                        </button>
+                    </div>
+                    <div class="card" style="padding: 16px;">
+                        <div class="card-title" style="font-size: 14px; margin-bottom: 10px;">Suspicious IP Access</div>
+                        <button class="btn-danger" onclick="testAttack('suspicious-ip-login')"
+                            style="width: 100%; padding: 10px;">
+                            Test
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SECURITY MODAL ==================== -->
+    <div class="modal-backdrop" id="securityModal">
+        <div class="modal">
+            <div class="modal-header">
+                <span>🛡️ Device & Security Information</span>
+                <button class="modal-close" onclick="closeSecurityModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="securityModalContent">
+                Loading...
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== CONFIGURATION ====================
+        const API_BASE = 'http://localhost:8080/api';
+        const SESSION = {
+            token: null,
+            user: null,
+            role: null,
+            deviceId: null,
+            deviceFingerprint: null,
+            currentZone: null,
+            riskScore: 0,
+            riskLevel: 'low',
+            loginTime: null,
+            lastActivity: null
+        };
+
+        const ZONE_ACCESS = {
+            student: ['STUDENT_ZONE'],
+            faculty: ['STUDENT_ZONE', 'FACULTY_ZONE'],
+            finance: ['FINANCE_ZONE', 'INTERNAL_API_ZONE'],
+            admin: ['STUDENT_ZONE', 'FACULTY_ZONE', 'ADMIN_ZONE', 'FINANCE_ZONE', 'INTERNAL_API_ZONE']
+        };
+
+        // ==================== DEVICE FINGERPRINTING ====================
+        function generateDeviceFingerprint() {
+            const fingerprint = {
+                userAgent: navigator.userAgent.substring(0, 50),
+                language: navigator.language,
+                platform: navigator.platform,
+                screenResolution: `${window.screen.width}x${window.screen.height}`,
+                colorDepth: window.screen.colorDepth,
+                timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+                hardwareConcurrency: navigator.hardwareConcurrency || 'unknown',
+                timestamp: new Date().toISOString()
+            };
+
+            const fingerprintString = JSON.stringify(fingerprint);
+            SESSION.deviceId = btoa(fingerprintString).substring(0, 32);
+            SESSION.deviceFingerprint = fingerprint;
+
+            return fingerprint;
+        }
+
+        function displayDeviceInfo() {
+            if (!SESSION.deviceFingerprint) return;
+
+            const fp = SESSION.deviceFingerprint;
+            const html = `
+                <div style="line-height: 1.8;">
+                    <p><strong>Device ID:</strong> <code>${SESSION.deviceId}</code></p>
+                    <p><strong>Browser:</strong> ${fp.userAgent}</p>
+                    <p><strong>Screen Resolution:</strong> ${fp.screenResolution}</p>
+                    <p><strong>Timezone:</strong> ${fp.timezone}</p>
+                    <p><strong>Language:</strong> ${fp.language}</p>
+                    <p><strong>Platform:</strong> ${fp.platform}</p>
+                    <p><strong>Color Depth:</strong> ${fp.colorDepth}</p>
+                    <p><strong>Hardware Concurrency:</strong> ${fp.hardwareConcurrency}</p>
+                </div>
+            `;
+
+            document.getElementById('securityModalContent').innerHTML = html;
+        }
+
+        // ==================== AUTHENTICATION ====================
+        async function handleLogin(event) {
+            event.preventDefault();
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const role = document.getElementById('role').value;
+
+            if (!role) {
+                showAuthAlert('error', 'Please select a role', 'authError');
+                return;
+            }
+
+            const loginBtn = document.getElementById('loginBtn');
+            const originalText = loginBtn.textContent;
+            loginBtn.innerHTML = '<span class="spinner"></span> Signing in...';
+            loginBtn.disabled = true;
+
+            try {
+                const response = await apiCall('/auth/login', {
+                    method: 'POST',
+                    body: {
+                        username,
+                        password,
+                        ipAddress: '127.0.0.1',
+                        deviceId: SESSION.deviceId
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error(response.data.error || 'Login failed');
+                }
+
+                const data = response.data;
+                SESSION.token = data.token;
+                SESSION.user = data.username;
+                SESSION.role = data.role;
+                SESSION.loginTime = new Date();
+                SESSION.currentZone = ZONE_ACCESS[data.role][0];
+
+                showAuthAlert('success', `Welcome, ${data.username}!`, 'authSuccess');
+
+                setTimeout(() => {
+                    showDashboard(data.role);
+                    document.getElementById('authContainer').style.display = 'none';
+                }, 1500);
+            } catch (error) {
+                showAuthAlert('error', error.message, 'authError');
+            } finally {
+                loginBtn.textContent = originalText;
+                loginBtn.disabled = false;
+            }
+        }
+
+        function showDashboard(role) {
+            document.querySelectorAll('.portal-wrapper').forEach(p => p.classList.remove('active'));
+
+            const portalId = role + 'Portal';
+            const portal = document.getElementById(portalId);
+            if (portal) {
+                portal.classList.add('active');
+                initializeDashboard(role);
+            }
+        }
+
+        function initializeDashboard(role) {
+            const roleDisplayNames = {
+                'student': 'Student',
+                'faculty': 'Faculty Member',
+                'finance': 'Finance Officer',
+                'admin': 'Administrator'
+            };
+
+            const displayName = `${roleDisplayNames[role]} (${SESSION.user})`;
+            const rolePrefix = role.charAt(0).toUpperCase();
+
+            const updates = {
+                [`${role}Username`]: displayName,
+                [`${role}Avatar`]: rolePrefix,
+                [`${role}Zone`]: ZONE_ACCESS[role][0],
+                [`${role}RiskLabel`]: 'Low Risk'
+            };
+
+            Object.entries(updates).forEach(([id, value]) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = value;
+            });
+
+            displayDeviceInfo();
+        }
+
+        async function logout() {
+            if (SESSION.token) {
+                try {
+                    await apiCall('/auth/logout', {
+                        method: 'POST'
+                    });
+                } catch (error) {
+                    console.error('Logout error:', error);
+                }
+            }
+
+            SESSION.token = null;
+            SESSION.user = null;
+            SESSION.role = null;
+
+            document.querySelectorAll('.portal-wrapper').forEach(p => p.classList.remove('active'));
+            document.getElementById('authContainer').style.display = 'flex';
+            document.getElementById('loginForm').reset();
+            document.getElementById('username').focus();
+
+            showAuthAlert('success', 'Logged out successfully', 'authSuccess');
+        }
+
+        // ==================== API CALLS ====================
+        async function apiCall(endpoint, options = {}) {
+            const { method = 'GET', body = null, headers = {} } = options;
+
+            if (SESSION.token) {
+                headers['Authorization'] = `Bearer ${SESSION.token}`;
+            }
+
+            const fetchOptions = {
+                method,
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...headers
+                }
+            };
+
+            if (body) {
+                fetchOptions.body = JSON.stringify(body);
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}${endpoint}`, fetchOptions);
+                const data = await response.json();
+
+                return {
+                    ok: response.ok,
+                    status: response.status,
+                    data
+                };
+            } catch (error) {
+                console.error('API Error:', error);
+                return {
+                    ok: false,
+                    error: error.message
+                };
+            }
+        }
+
+        // ==================== ACTIONS ====================
+        async function studentAction(action) {
+            const actions = {
+                'courses': () => alert('📚 Viewing available courses...'),
+                'register': () => alert('✅ Course registration started...'),
+                'grades': () => alert('📊 Your current GPA: 3.7/4.0\n\nRecent Grades:\n• CS101: A (95%)\n• MATH201: A- (92%)\n• ENG102: B+ (87%)'),
+                'transcript': () => alert('📄 Downloading official transcript...'),
+                'library': () => alert('📚 Opening library portal...'),
+                'payFees': async () => {
+                    await accessRestrictedZone('FINANCE_ZONE', 'student');
+                }
+            };
+
+            if (actions[action]) {
+                await actions[action]();
+            }
+        }
+
+        async function facultyAction(action) {
+            const actions = {
+                'courses': () => alert('🎓 Managing 5 active courses...'),
+                'gradeUpload': async () => {
+                    await accessRestrictedZone('FACULTY_ZONE', 'faculty');
+                },
+                'gradeModify': async () => {
+                    await testAttack('unauthorized-zone-access');
+                },
+                'analytics': () => alert('📊 Loading student analytics dashboard...'),
+                'reports': () => alert('📥 Generating academic reports...'),
+                'research': async () => {
+                    await accessRestrictedZone('RESEARCH_ZONE', 'faculty');
+                }
+            };
+
+            if (actions[action]) {
+                await actions[action]();
+            }
+        }
+
+        async function adminAction(action) {
+            const actions = {
+                'users': () => alert('👥 User management interface loaded...'),
+                'zones': () => alert('🔐 Zone configuration panel...'),
+                'risk': () => alert('⚠️ Risk threshold settings...'),
+                'health': () => alert('💚 System health check: ALL SYSTEMS OPERATIONAL'),
+                'logs': () => alert('🔍 Displaying audit logs...'),
+                'insiderThreat': async () => {
+                    await testAttack('unauthorized-zone-access');
+                }
+            };
+
+            if (actions[action]) {
+                await actions[action]();
+            }
+        }
+
+        async function financeAction(action) {
+            const actions = {
+                'approve': () => alert('✅ Reviewing 12 pending payment requests...'),
+                'salary': async () => {
+                    await accessRestrictedZone('FINANCE_ZONE', 'finance');
+                },
+                'transactions': () => alert('📋 Loading transaction history...'),
+                'reports': () => alert('📊 Generating financial reports...'),
+                'reconcile': () => alert('🏦 Bank reconciliation in progress...')
+            };
+
+            if (actions[action]) {
+                await actions[action]();
+            }
+        }
+
+        // ==================== RESTRICTED ZONE ACCESS ====================
+        async function accessRestrictedZone(zone, role) {
+            const allowedZones = ZONE_ACCESS[role];
+
+            if (allowedZones.includes(zone)) {
+                alert(`✅ ACCESS GRANTED to ${zone}`);
+                updateRiskMeter(role, 15, 'low');
+                return true;
+            } else {
+                alert(`🛑 ACCESS DENIED: ${role} cannot access ${zone}.\n\nPolicy Engine Decision: BLOCK\nReason: Zone-Role mismatch\nThis unauthorized access attempt has been logged and will be reviewed.`);
+                updateRiskMeter(role, 75, 'high');
+
+                await apiCall('/attack-simulation/unauthorized-zone-access', {
+                    method: 'POST',
+                    body: {
+                        userId: SESSION.user,
+                        role: role,
+                        ipAddress: '127.0.0.1',
+                        payload: `Unauthorized access attempt to ${zone}`,
+                        targetZone: zone
+                    }
+                });
+
+                return false;
+            }
+        }
+
+        // ==================== ATTACK SIMULATION ====================
+        async function testAttack(attackType) {
+            alert(`⚠️ Testing attack scenario: ${attackType}...`);
+
+            try {
+                const response = await apiCall(`/attack-simulation/${attackType}`, {
+                    method: 'POST',
+                    body: {
+                        userId: SESSION.user,
+                        role: SESSION.role,
+                        ipAddress: '127.0.0.1',
+                        payload: `Simulated ${attackType} test payload`,
+                        targetZone: SESSION.currentZone
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error(response.data.details || 'Attack simulation failed');
+                }
+
+                const data = response.data;
+                const riskScore = data.riskScore || 70;
+                const riskLevel = riskScore >= 70 ? 'high' : riskScore >= 40 ? 'medium' : 'low';
+
+                updateRiskMeter(SESSION.role, riskScore, riskLevel);
+
+                const message = `🛡️ ATTACK DETECTED & BLOCKED\n\nAttack Type: ${data.attackType || attackType}\nStatus: ${data.status}\nRisk Score: ${riskScore}/100\n\nDetails: ${data.details || 'Attack pattern detected by Zero-Trust engine and immediately blocked.'}`;
+
+                alert(message);
+            } catch (error) {
+                alert(`❌ Error: ${error.message}`);
+            }
+        }
+
+        // ==================== UI HELPERS ====================
+        function showAuthAlert(type, message, elementId) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+
+            el.innerHTML = `
+                <div style="padding: 12px; margin-bottom: 20px;">
+                    ${type === 'error' ? '❌ ' : '✅ '}
+                    ${message}
+                </div>
+            `;
+            el.classList.remove('hidden');
+
+            setTimeout(() => {
+                el.classList.add('hidden');
+            }, 5000);
+        }
+
+        function updateRiskMeter(role, score, level) {
+            const meterId = `${role}RiskMeter`;
+            const labelId = `${role}RiskLabel`;
+
+            const meter = document.getElementById(meterId);
+            const label = document.getElementById(labelId);
+
+            if (!meter || !label) return;
+
+            meter.className = `risk-meter ${level}`;
+            label.textContent = `${score}/100 - ${level.toUpperCase()}`;
+
+            SESSION.riskScore = score;
+            SESSION.riskLevel = level;
+        }
+
+        function openSecurityModal() {
+            document.getElementById('securityModal').classList.add('active');
+            displayDeviceInfo();
+        }
+
+        function closeSecurityModal() {
+            document.getElementById('securityModal').classList.remove('active');
+        }
+
+        // ==================== INITIALIZATION ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            generateDeviceFingerprint();
+            document.getElementById('username').focus();
+
+            document.getElementById('securityModal').addEventListener('click', (e) => {
+                if (e.target.id === 'securityModal') {
+                    closeSecurityModal();
+                }
+            });
+
+            console.log('🔐 UniPortal - Enterprise College ERP System initialized');
+            console.log('Zero-Trust Architecture enabled with device fingerprinting');
+        });
+
+        window.addEventListener('beforeunload', () => {
+            if (SESSION.token) {
+                logout();
+            }
+        });
+    </script>
+</body>
+
+</html>
